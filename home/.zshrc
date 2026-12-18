@@ -64,17 +64,18 @@ plugins=(
   systemadmin
   terraform
   vagrant
-  vault
   virtualenv
   vscode
   yarn
 
-  zsh-autosuggestions
-  zsh-syntax-highlighting
+#  zsh-autosuggestions
+#  zsh-syntax-highlighting
 )
 
 source "$ZSH/oh-my-zsh.sh"
-# source "$HOME/.zprofile"
+eval "$(atuin init zsh)"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+. "$HOME/.local/bin/env"

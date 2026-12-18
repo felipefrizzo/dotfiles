@@ -3,6 +3,7 @@
 	email = felipefrizzo@gmail.com
 [credential]
 	helper = osxkeychain
+	helper = /usr/local/share/gcm-core/git-credential-manager
 [color]
 	diff = auto
 	status = auto

@@ -1,6 +1,7 @@
+copy-on-select = clipboard
 term = xterm-256color
 theme = Github Dark
-macos-titlebar-style = transparent
+macos-titlebar-style = tabs
 window-padding-x = 4
 window-padding-y = 0
 window-height = 80
@@ -11,7 +12,8 @@ background-opacity = 0.95
 foreground = #FFFFFF
 cursor-style = block
 cursor-style-blink = true
-copy-on-select = true
 quick-terminal-position = bottom
 keybind = cmd+backspace=text:\x15
 keybind = global:super+alt+t=toggle_quick_terminal
+clipboard-paste-protection = false
+window-save-state = always

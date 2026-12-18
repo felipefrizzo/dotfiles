@@ -1,8 +1,6 @@
 {
-    "atomKeymap.promptV3Features": true,
     "editor.accessibilitySupport": "off",
     "editor.formatOnPaste": true,
-    "editor.formatOnSave": true,
     "editor.minimap.enabled": false,
     "editor.multiCursorModifier": "ctrlCmd",
     "editor.renderWhitespace": "none",
@@ -10,7 +8,8 @@
     "editor.tabSize": 2,
     "editor.wordWrapColumn": 120,
     "editor.wrappingIndent": "indent",
-    "explorer.autoReveal": false,
+    "editor.formatOnSave": true,
+    "explorer.autoReveal": true,
     "files.autoSave": "onFocusChange",
     "files.associations": {
         "Dockerfile*": "dockerfile",
@@ -22,38 +21,30 @@
     "files.trimTrailingWhitespace": true,
     "search.followSymlinks": false,
     "terminal.integrated.fontFamily": "MesloLGS NF",
-    "workbench.activityBar.visible": true,
-    "workbench.colorTheme": "Default Dark+",
-    "workbench.editor.untitled.hint": "hidden",
     "workbench.enableExperiments": false,
     "workbench.iconTheme": "vscode-icons",
     "workbench.startupEditor": "newUntitledFile",
     "[go.mod]": {
-        "editor.formatOnSave": true,
         "editor.codeActionsOnSave": {
-            "source.organizeImports": true
+            "source.organizeImports": "explicit"
         }
     },
     "[go]": {
         "editor.tabSize": 4,
         "editor.insertSpaces": false,
-        "editor.formatOnSave": true,
         "editor.codeActionsOnSave": {
-            "source.organizeImports": true
+            "source.organizeImports": "explicit"
         },
         "editor.suggest.snippetsPreventQuickSuggestions": false
     },
     "[python]": {
         "editor.tabSize": 4,
-        "editor.formatOnSave": true
     },
     "[terraform-vars]": {
         "editor.defaultFormatter": "hashicorp.terraform",
-        "editor.formatOnSave": true
     },
     "[terraform]": {
         "editor.defaultFormatter": "hashicorp.terraform",
-        "editor.formatOnSave": true
     },
     "cSpell.language": "en,pt_BR",
     "cSpell.ignoreWords": [
@@ -92,5 +83,60 @@
         "systemd",
         "tfstate",
         "twilio"
-    ]
+    ],
+    "workbench.editor.empty.hint": "hidden",
+    "[go][go.mod]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "files.insertFinalNewline": true,
+    "cSpell.userWords": [
+        "cloudlib",
+        "codeowner",
+        "Codeowner",
+        "codeowners",
+        "fancom",
+        "github",
+        "Newf",
+        "richardwilkes",
+        "terraformrc",
+        "terrascan",
+        "testdata"
+    ],
+    "git.openRepositoryInParentFolders": "always",
+    "go.toolsManagement.autoUpdate": true,
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "makefile.configureOnOpen": true,
+    "zig.zls.enabled": "on",
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "chat.instructionsFilesLocations": {
+        ".github/instructions": true,
+        ".claude/rules": true,
+        "~/.copilot/instructions": true,
+        "~/.claude/rules": true
+    },
+    "workbench.colorTheme": "Tokyo Night",
+    "claudeCode.preferredLocation": "panel",
+    "docker.extension.enableComposeLanguageServer": false,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "chat.useClaudeHooks": true,
+    "chat.agentHost.enabled": true,
+    "chat.editor.claude.preferAgentHost": true,
+    "chat.agents.claude.preferAgentHost": true
 }

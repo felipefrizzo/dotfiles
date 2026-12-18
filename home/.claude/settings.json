@@ -3,7 +3,7 @@
     "commit": "",
     "pr": ""
   },
-  "model": "sonnet",
+  "model": "sonnet[1m]",
   "hooks": {
     "SessionStart": [
       {
@@ -45,5 +45,43 @@
     "type": "command",
     "command": "bash \"$HOME/.claude/hooks/caveman-statusline.sh\""
   },
-  "effortLevel": "high"
+  "enabledPlugins": {
+    "code-modernization@claude-plugins-official": true
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "pluginConfigs": {
+    "code-modernization@claude-plugins-official": {
+      "options": {
+        "track": "auto",
+        "panel": "auto",
+        "xray": true,
+        "telemetry": true
+      }
+    }
+  },
+  "tui": "fullscreen"
 }

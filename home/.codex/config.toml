@@ -5,8 +5,8 @@
 # normal use -- tracking it here would let a fresh install clobber it,
 # or track values that are already stale by the next app update.
 
-model = "gpt-5.6-sol"
-model_reasoning_effort = "high"
+model = "gpt-6-astra"
+model_reasoning_effort = "xhigh"
 
 [shell_environment_policy]
 inherit = "core"

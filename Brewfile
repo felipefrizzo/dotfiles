@@ -61,17 +61,20 @@ brew 'easy-rsa'
 brew 'eksctl'
 brew 'fastfetch'
 brew 'gh'
+brew 'glab'
 brew 'gnupg'
 brew 'go-critic'
 brew 'go-size-analyzer'
+brew 'gradle'
 brew 'grpcurl'
 brew 'hadolint'
+brew 'heroku'
 brew 'hugo'
 brew 'jj'
 brew 'krew'
 brew 'mole'
 brew 'nomad'
-brew 'postgresql@14'
+brew 'postgresql@17'
 brew 'protobuf'
 brew 'ripgrep'
 brew 'rtk'
@@ -141,7 +144,10 @@ brew "goreleaser"
 
 mas "Numbers", id: 409203825
 mas "Grammarly for Safari", id: 1462114288
-mas "WhatsApp", id: 1147396723
+mas "WhatsApp", id: 310633997
+mas "1Password for Safari", id: 1569813296
+mas "Ghostery AdBlocker for Privacy", id: 6504861501
+mas "PrettyJSON for Safari", id: 1445328303
 
 # Install vscode extensions
 vscode "aaron-bond.better-comments"
