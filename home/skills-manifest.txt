@@ -4,7 +4,6 @@
 # skills instead of installing a whole source).
 # Skill file contents are never tracked here -- only where to fetch them from.
 #
-# loop-eng is installed separately by setup.sh (`npx loop-eng install`).
 # eng-phase is owned and copied from home/.claude/skills/eng-phase.
 # caveman / graphify / ai-memory have their own installers.
 blader/humanizer

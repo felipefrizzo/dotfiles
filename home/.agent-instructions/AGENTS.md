@@ -75,8 +75,6 @@ Classify the phase, then spawn. Do not implement on the main thread.
 6. Docs / READMEs / ADRs / user-facing prose → `humanizer` after the draft.
    Not for source comments.
 7. Debug → `diagnosing-bugs` (via explorer + implementer inner loop as needed).
-8. Open-ended machine-checkable grind → loop-eng (`/loop new` then `/loop run`).
-   Not the inner loop. Not `loop-me`. Not Cursor `/loop`.
 
 If a required skill is unavailable, say so before continuing.
 
@@ -90,9 +88,8 @@ Carry the no-comment rule in every implementer spawn prompt.
 
 ## Implementation contract
 
-`/implement`, the verifier -> companion -> principal inner loop, loop-eng
-after tickets, and the three-loops rule live in the `eng-phase` skill:
-`references/implement-and-loops.md`. Read it before any `/implement`, `/loop`
+`/implement` and the verifier -> companion -> principal inner loop live in the
+`eng-phase` skill: `references/implement.md`. Read it before any `/implement`
 or implementer spawn. Invariants that hold even before you read it: maker and
 checker are different agents, implementers never run git, cap 3 attempts per
 slice, one branch and one commit per ticket, never commit a red slice.

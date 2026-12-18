@@ -1,6 +1,6 @@
-# Implement contract, inner loop and loop-eng
+# Implement contract and inner loop
 
-Moved out of AGENTS.md to keep always-loaded context small. Read before `/implement`, `/loop` or any implementer spawn.
+Moved out of AGENTS.md to keep always-loaded context small. Read before `/implement` or any implementer spawn.
 
 ## `/implement` contract
 
@@ -15,12 +15,9 @@ do not git.
 3. **Commit per ticket** on the cheap git tier, only after the test gate is green
    and companion has no red. Conventional commit. Do not commit a red
    slice. Do not squash tickets together. Do not commit the env file,
-   secrets, or unrelated junk. Inside loop-eng: defer all commits until
-   `run_loop.mjs check` is `success`, then one commit per ticket by that
-   ticket's paths. Committing on a failing full-suite check makes a clean
-   tree look like no-progress.
+   secrets, or unrelated junk.
 4. Next ticket on the same branch.
-5. After the last ticket (or loop success): `principal-reviewer` (skip on a
+5. After the last ticket: `principal-reviewer` (skip on a
    1-line fix). Then `git push -u` and `gh pr create` (or `glab` / `gl` `mr create`) on that same cheap tier.
 6. **GitHub token:** `set -a; . <env-file the user named>; set +a`. Prefer
    `GH_TOKEN`, else `GITHUB_TOKEN`. Never print, echo, or log the file.
@@ -58,39 +55,3 @@ implementer narrative to companion.
 Main reports: slice name, iteration count, verifier pass/fail, companion
 totals, principal summary. Path +N/-N only. No diffs, no test logs.
 Claude Code: `/ide` for hunks.
-
-When loop-eng wraps `/implement`, skip the verifier subagent. The script
-owns that command. Still spawn implementer + companion. Still no file dumps.
-
-## loop-eng after tickets
-
-Human stays in: grill, plan, `/to-spec`, `/to-tickets`. After tickets exist,
-`/loop new` then `/loop run` may own the rest. The loop does **not** replace
-named agents. Each act still classifies via `eng-phase` and spawns.
-
-LOOP_SPEC (must `lint_spec.mjs` exit 0):
-
-- **Goal** — remaining tickets executed per `/implement` (one branch, named
-  implementers, companion, commit-per-ticket after success, PR after
-  principal).
-- **Verification** — the assertive plan's one command. Not "looks done".
-- **Termination** — success = verify 0; max iterations default `3 * ticket
-  count` (min 8); no-progress = 2 identical verify + unchanged working tree.
-- **Scope** — plan file list. Forbidden: env/token files, `terraform apply`,
-  editing tests only to force a pass.
-- **Escalation** — companion red after 3 acts on the same ticket; principal
-  second red; secrets; apply. Stop, wait.
-
-Do not run a second test grind on the same command (no verifier subagent +
-loop-eng `check` both driving `go test`). Do not `/loop` grilling or "make
-it better" with no machine check. Do not mix `loop-me` or Cursor `/loop`
-with this.
-
-## Three loops — do not mix
-
-- `loop-me` — grill a human workflow spec into `workflows/*.md`. Not coding.
-- Cursor `/loop` — timer to re-run a prompt (CI watch, deploy poll). Not coding.
-- loop-eng — autonomous coding loop. After tickets, wraps `/implement`.
-  Also valid alone for lint-until-clean. Commands: `/loop init|new|harden|verify|run|status`.
-  CLI: `loop-verify`, `loop-run`, `loop-audit`, `loop-cost`.
-

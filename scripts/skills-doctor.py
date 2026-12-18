@@ -25,7 +25,6 @@ TOOL_DIRS = {
 }
 OWNED = {"eng-phase": REPO / "home/.claude/skills/eng-phase"}
 INSTALLER_OWNED = {
-    "loop-engineering": "loop-eng",
     "caveman": "caveman",
     "cavecrew": "caveman",
     "caveman-commit": "caveman",

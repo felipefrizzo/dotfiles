@@ -55,17 +55,6 @@ if [ -d ~/.claude/skills/eng-phase ]; then
   cp -a ~/.claude/skills/eng-phase ~/.config/opencode/skills/
 fi
 
-echo "\nInstalling loop-eng (Claude Code + Cursor + OpenCode, user home)"
-npx --yes loop-eng install --tool claude-code --target "$HOME"
-npx --yes loop-eng install --tool cursor --target "$HOME"
-npx --yes loop-eng install --tool opencode --target "$HOME"
-if [ -d ~/.claude/skills/loop-engineering ]; then
-  mkdir -p ~/.agents/skills ~/.codex/skills ~/.config/opencode/skills
-  cp -a ~/.claude/skills/loop-engineering ~/.agents/skills/
-  cp -a ~/.claude/skills/loop-engineering ~/.codex/skills/
-  cp -a ~/.claude/skills/loop-engineering ~/.config/opencode/skills/
-fi
-
 echo "\nInstalling caveman skill (Claude Code / Codex / Copilot / Cursor / etc.)"
 curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/install.sh | bash
 

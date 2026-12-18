@@ -122,7 +122,7 @@ def check_harnesses():
     cursor_rule = HOME / ".cursor/rules/eng-routing.mdc"
     report("ok" if cursor_rule.exists() else "FAIL", "cursor has the eng-routing rule (Cursor ignores a global AGENTS.md)")
     report("warn", "grok build reads AGENTS.md/CLAUDE.md per repo only; no global instructions file exists")
-    ref = HOME / ".agents/skills/eng-phase/references/implement-and-loops.md"
+    ref = HOME / ".agents/skills/eng-phase/references/implement.md"
     report("ok" if ref.exists() else "FAIL", "eng-phase implement reference present in ~/.agents/skills (shared by codex, opencode, cursor, grok)")
     counts = {t: len(list((HOME / p).glob("*"))) for t, p in {
         "claude": ".claude/agents", "codex": ".codex/agents", "cursor": ".cursor/agents", "opencode": ".config/opencode/agents"}.items()}
