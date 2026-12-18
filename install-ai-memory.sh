@@ -16,10 +16,6 @@ printf "\nInstalling ai-memory (Docker server + host CLI + native hooks)\n"
 mkdir -p "$AI_MEMORY_HOME" "$AI_MEMORY_DATA_DIR" "$HOME/.local/bin" \
   "$HOME/Library/Logs/ai-memory"
 
-install_native_binary
-cp "$REPO_DIR/ai-memory/docker-compose.yml" "$AI_MEMORY_HOME/docker-compose.yml"
-wait_for_docker
-
 install_wrapper() {
   local tmp expected actual
   tmp="$(mktemp -d)"
@@ -85,6 +81,22 @@ wait_for_docker() {
   exit 1
 }
 
+enable_docker_autostart() {
+  local settings="$HOME/Library/Group Containers/group.com.docker/settings-store.json"
+  if [ ! -f "$settings" ] || docker info >/dev/null 2>&1; then
+    echo "enable Docker Desktop > Settings > General > Start Docker Desktop when you sign in (ai-memory needs the engine after every reboot)"
+    return 0
+  fi
+  python3 - "$settings" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+d["AutoStart"] = True
+d["OpenUIOnStartupDisabled"] = True
+json.dump(d, open(p, "w"), indent=2)
+PY
+}
+
 wait_for_server() {
   local i code
   for i in {1..30}; do
@@ -105,6 +117,8 @@ if [ -d /usr/local/bin ]; then
 fi
 
 install_native_binary
+cp "$REPO_DIR/ai-memory/docker-compose.yml" "$AI_MEMORY_HOME/docker-compose.yml"
+enable_docker_autostart
 wait_for_docker
 
 export AI_MEMORY_HOME AI_MEMORY_DATA_DIR AI_MEMORY_NATIVE_BIN
@@ -124,6 +138,11 @@ fi
 "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent claude-code --apply
 "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client codex --apply
 "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent codex --apply
+"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client cursor --apply
+"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent cursor --apply
+"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client opencode2 --apply
+"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent opencode2 --apply
+"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent grok --apply
 
 printf "ai-memory ready at http://127.0.0.1:49374\n"
 printf "First Codex session: trust the new hooks in the TUI.\n"

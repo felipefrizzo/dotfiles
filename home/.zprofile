@@ -40,6 +40,10 @@ bindkey '^r' atuin-search
 bindkey '^[[A' atuin-up-search
 bindkey '^[OA' atuin-up-search
 
+export AI_MEMORY_HOME="$HOME/.local/share/ai-memory"
+export AI_MEMORY_DATA_DIR="$AI_MEMORY_HOME/data"
+export AI_MEMORY_NATIVE_BIN="$AI_MEMORY_HOME/ai-memory"
+
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 export GODEBUG=asyncpreemptoff=1
 [ -f "$HOME/.zprofile.fanatics" ] && source "$HOME/.zprofile.fanatics"

@@ -69,10 +69,16 @@ fi
 echo "\nInstalling caveman skill (Claude Code / Codex / Copilot / Cursor / etc.)"
 curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/install.sh | bash
 
-echo "\nInstalling graphify"
-uv tool install graphifyy
-graphify install --platform claude
-graphify install --platform codex
+echo "\nWiring rtk hooks (Cursor, OpenCode, Codex)"
+rtk init -g --agent cursor --hook-only --auto-patch
+rtk init -g --opencode --hook-only --auto-patch
+python3 "$(dirname "$0")/scripts/rtk-codex-hook.py"
+
+echo "\nChecking installed skills against skills-manifest.txt"
+python3 "$(dirname "$0")/scripts/skills-doctor.py" || python3 "$(dirname "$0")/scripts/skills-doctor.py" --fix
+
+echo "\nRestoring Claude memory from dotfiles-confidential"
+python3 "$(dirname "$0")/scripts/ai-state.py" restore || echo "skipped: clone dotfiles-confidential next to this repo, then rerun scripts/ai-state.py restore"
 
 echo "\nInstalling ai-memory"
 zsh install-ai-memory.sh
