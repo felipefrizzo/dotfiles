@@ -86,6 +86,7 @@ mise.toml
 .cursor
 .claude
 .agents
+.grok
 .windsurf
 skills
 skills-lock.json
