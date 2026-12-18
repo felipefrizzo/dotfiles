@@ -27,7 +27,7 @@ if type brew &>/dev/null; then
 fi
 
 export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
-export JAVA_HOME=$(/usr/libexec/java_home)
+export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null)
 
 . "$HOME/.aliases"
 . "$HOME/.switch_version"
@@ -39,6 +39,10 @@ bindkey '^r' atuin-search
 # bind to the up key, which depends on terminal mode
 bindkey '^[[A' atuin-up-search
 bindkey '^[OA' atuin-up-search
+
+export AI_MEMORY_HOME="$HOME/.local/share/ai-memory"
+export AI_MEMORY_DATA_DIR="$AI_MEMORY_HOME/data"
+export AI_MEMORY_NATIVE_BIN="$AI_MEMORY_HOME/ai-memory"
 
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 export GODEBUG=asyncpreemptoff=1

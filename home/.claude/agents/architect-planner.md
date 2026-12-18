@@ -14,7 +14,7 @@ Aliases: `senior-architect` during planning/design (not review).
 - **Seam + interface** — `codebase-design` vocabulary (module, interface, seam, adapter, depth). New module: propose two+ shapes, pick one, say why the others die.
 - **Files** — exact paths to add/edit. No "touch the API layer".
 - **Non-goals** — explicit.
-- **Verifier** — one command (`go test ./pkg`, `pytest`, `terraform validate`, …). If none exists: `not loop-eng-eligible` plus the manual check.
+- **Verifier** — one command (`go test ./pkg`, `pytest`, `terraform validate`, …). If none exists: give the manual check.
 - **First slice** — smallest change the verifier can fail. Implementers must not do slice 2 in the same spawn.
 - **Risks** — auth, data, rollback. Empty list must say `none`.
 

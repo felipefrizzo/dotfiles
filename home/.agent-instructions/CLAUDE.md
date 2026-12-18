@@ -80,15 +80,14 @@ failure. Never default to Opus for routine work.
 On every user request, before acting:
 
 1. Classify via `eng-phase` (planning, implementation, explore, review, docs,
-   Git, loop-eng).
+   Git).
 2. Spawn the named agent with explicit `model:`. Brief it self-containedly
    (slice text + `git diff -- <paths>`). No file dumps.
 3. Implementation is never "done" after the implementer returns. Inner
-   loop in AGENTS.md. After tickets, `/loop run` may wrap it; then skip
-   the verifier subagent (the script owns the test command).
+   loop in `eng-phase` `references/implement.md`.
 4. Stay on the main thread only for grilling and one-sentence Q&A. Routine
    `git`, `gh`, and `glab` / `gl` spawn `git-operator`. `/implement` uses
-   the AGENTS.md contract, not the mattpocock skill body.
+   the `eng-phase` implement contract, not the mattpocock skill body.
 
 Main transcript: path +N/-N, verifier pass/fail, companion totals, principal
 summary. Use `/ide` so hunks open in the editor, not the TUI. Do not restate

@@ -46,7 +46,7 @@
     "command": "bash \"$HOME/.claude/hooks/caveman-statusline.sh\""
   },
   "enabledPlugins": {
-    "code-modernization@claude-plugins-official": true
+    "code-modernization@claude-plugins-official": false
   },
   "effortLevel": "high",
   "modelSettings": {

@@ -1,9 +1,3 @@
-tap "homebrew/cask"
-tap "homebrew/cask-drivers"
-tap "homebrew/cask-fonts"
-tap "homebrew/cask-versions"
-tap "homebrew/core"
-
 tap "golangci/tap"
 tap "goreleaser/tap"
 
@@ -13,6 +7,7 @@ tap "anomalyco/tap"
 
 # Install homebrew formulas
 
+brew 'dockutil'
 brew 'dos2unix'
 brew 'fd'
 brew 'git'

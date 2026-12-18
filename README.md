@@ -23,20 +23,35 @@ This include the following step.
 
 ## Installation
 
-Download
+Sign in to the App Store first (the `mas` apps in the Brewfile need it). Then, in a terminal:
 
 ```shell
-mkdir dotfiles
-cd dotfiles
-curl -#L http://github.com/felipefrizzo/dotfiles/tarball/master | tar -xvz --strip-components 1
-chmod +x *.sh
-sh setup.sh
-cd ..
-rm -rf dotfiles
+cd ~
+mkdir dotfiles && cd dotfiles
+curl -#L https://github.com/felipefrizzo/dotfiles/tarball/master | tar -xvz --strip-components 1
+zsh setup.sh
 ```
 
-Also run [`dotfiles-confidential`](https://github.com/felipefrizzo/dotfiles-confidential)'s
-`setup.sh` for personal casks/formulas and `.ssh/config` that don't belong in a public repo.
+`setup.sh` asks for your password once, then runs these steps in order. A failing step is recorded and the
+script keeps going; the summary at the end lists what failed. It is safe to rerun.
+
+1. Xcode command line tools, macOS updates, Rosetta
+2. Homebrew and the Brewfile (formulae, casks, App Store apps, VS Code extensions)
+3. macOS system and user defaults, bash symlink, fonts, Dock, oh-my-zsh
+4. copy `home/` into `$HOME`, then the maintenance scripts and the ai-memory installer into `~/.local/share/dotfiles`
+5. mise toolchains, then the AI setup: instruction links, third-party skills, named agents, caveman, graphify,
+   rtk hooks for Cursor/OpenCode/Codex, skills check, Grok rules, ai-memory
+6. iTerm2 profile, PowerLevel10k, then `scripts/ai-doctor.py`
+
+When it finishes you can delete `~/dotfiles`. After that:
+
+* Open a new terminal and run `python3 ~/.local/share/dotfiles/scripts/ai-doctor.py`. Every FAIL needs fixing; warnings are advice.
+* Launch Docker Desktop once and accept its prompts, then `zsh ~/.local/share/dotfiles/install-ai-memory.sh` (ai-memory needs the engine).
+* Log in to claude, codex, opencode, Cursor, Grok Build, `gh` and atuin.
+* Codex: trust the new hooks in its TUI. OpenCode: restart it so the rtk and ai-memory plugins load.
+
+Checks you can run any time (from `~/.local/share/dotfiles/scripts`): `ai-doctor.py` (everything), `skills-doctor.py [--fix]` (skills),
+`grok-rules.py sync|clean` (shared rules for Grok Build; run `sync` again after your repos are downloaded).
 
 ## AI agent config (Claude Code / Codex / Copilot / OpenCode)
 
@@ -64,7 +79,6 @@ Also run [`dotfiles-confidential`](https://github.com/felipefrizzo/dotfiles-conf
 * Cursor always-on routing rule in `home/.cursor/rules/eng-routing.mdc`
 * third-party agent skills, via `home/skills-manifest.txt` (one `npx skills add <source>` per
   line, regenerate from `~/.agents/.skill-lock.json`)
-* loop-eng (`npx loop-eng install` for Claude Code + Cursor + OpenCode)
 * the [caveman](https://github.com/JuliusBrussee/caveman) skill, via its own installer
 * [graphify](https://pypi.org/project/graphifyy/), via `uv tool install graphifyy` then
   `graphify install --platform claude|codex` -- the package ships its own skill file and
@@ -73,7 +87,7 @@ Also run [`dotfiles-confidential`](https://github.com/felipefrizzo/dotfiles-conf
 
 **Not tracked, ever:** API tokens/credentials of any kind. `GITHUB_TOKEN` and `JIRA_TOKEN` (used
 by the `rtk` hook and Codex's shell environment policy) must be set up manually on each machine --
-they are intentionally absent from every file this repo manages, public or confidential.
+they are intentionally absent from every file this repo manages.
 
 ## ai-memory
 
