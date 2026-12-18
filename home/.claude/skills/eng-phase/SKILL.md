@@ -28,6 +28,8 @@ Inner loop after every implementer (main orchestrates):
 5. cap 3 on the same slice → stop, report, no fourth try
 6. all slices green → `principal-reviewer` once (skip on trivial 1-line fixes)
 
+Full `/implement` contract, inner-loop details and loop-eng rules: read `references/implement-and-loops.md` in this skill before `/implement`, `/loop` or an implementer spawn.
+
 Spawn payload: slice text + `git diff -- <paths>`. No file dumps. No implementer narrative to companion.
 
 Stay on main only for: grilling answers, one-sentence Q&A. Routine git, gh, and glab/gl use the cheapest model. Claude Code spawns `git-operator`.
