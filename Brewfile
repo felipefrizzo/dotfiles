@@ -9,6 +9,7 @@ tap "goreleaser/tap"
 
 # tap "warrensbox/tap"
 tap "romkatv/powerlevel10k"
+tap "anomalyco/tap"
 
 # Install homebrew formulas
 
@@ -78,6 +79,7 @@ brew 'postgresql@17'
 brew 'protobuf'
 brew 'ripgrep'
 brew 'rtk'
+brew 'anomalyco/tap/opencode-v2'
 brew 'watch'
 brew 'zig'
 
@@ -105,7 +107,7 @@ cask 'iterm2'
 cask 'ghostty'
 cask 'ngrok'
 cask 'visual-studio-code'
-cask 'cursor'
+cask 'grok-build-app'
 cask 'zed'
 
 cask 'brave-browser'
@@ -126,8 +128,7 @@ cask 'sourcetree'
 cask 'diffmerge'
 cask 'the-unarchiver'
 
-cask 'logitech-g-hub'
-cask 'logi-options+'
+cask 'openlogi'
 cask 'beardedspice'
 
 cask 'claude'
