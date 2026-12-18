@@ -27,7 +27,7 @@ if type brew &>/dev/null; then
 fi
 
 export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
-export JAVA_HOME=$(/usr/libexec/java_home)
+export JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null)
 
 . "$HOME/.aliases"
 . "$HOME/.switch_version"

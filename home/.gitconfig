@@ -38,7 +38,7 @@
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
 [include]
-	path = ~/.gitconfig-confidentials
+	path = ~/.gitconfig.local
 [init]
 	defaultBranch = main
 [pull]
