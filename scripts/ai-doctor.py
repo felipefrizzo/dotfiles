@@ -99,14 +99,9 @@ def check_docker():
         report("ok" if store.get("AutoStart") else "warn", "Docker Desktop starts at login")
 
 
-def check_skills_and_state():
+def check_skills():
     r = run(sys.executable, str(HERE / "skills-doctor.py"), timeout=60)
     report("ok" if r and r.returncode == 0 else "warn", "skills match skills-manifest.txt" + ("" if r and r.returncode == 0 else " (run scripts/skills-doctor.py)"))
-    r = run(sys.executable, str(HERE / "ai-state.py"), "list", timeout=30)
-    if r and r.returncode == 0:
-        report("ok", "ai-state: " + r.stdout.splitlines()[1])
-    else:
-        report("warn", "ai-state backup not available (clone dotfiles-confidential next to this repo)")
 
 
 def check_harnesses():
@@ -169,7 +164,7 @@ def main():
     check_hooks(settings)
     check_mcp()
     check_docker()
-    check_skills_and_state()
+    check_skills()
     check_harnesses()
     check_ai_memory_wiring()
     check_context(settings)
