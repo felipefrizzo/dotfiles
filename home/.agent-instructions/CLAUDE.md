@@ -94,3 +94,7 @@ summary. Use `/ide` so hunks open in the editor, not the TUI. Do not restate
 diffs in prose.
 
 @RTK.md
+
+# graphify
+- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

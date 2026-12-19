@@ -34,6 +34,7 @@ INSTALLER_OWNED = {
     "caveman-stats": "caveman",
     "graphify": "graphify",
 }
+INSTALLER_SOURCES: frozenset[str] = frozenset({"juliusbrussee/caveman", "graphify"})
 
 
 def parse_manifest(path):
@@ -67,6 +68,13 @@ def folder_hash(p):
     return h.hexdigest()
 
 
+def plugin_enabled(settings: dict, installer: str) -> bool:
+    plugins = settings.get("enabledPlugins") or {}
+    if not isinstance(plugins, dict):
+        plugins = {}
+    return bool(plugins.get(f"{installer}@{installer}", False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default=None)
@@ -81,11 +89,18 @@ def main():
     lock_path = HOME / ".agents/.skill-lock.json"
     lock = json.loads(lock_path.read_text()).get("skills", {}) if lock_path.exists() else {}
 
+    claude_settings_path = HOME / ".claude/settings.json"
+    try:
+        raw = json.loads(claude_settings_path.read_text()) if claude_settings_path.exists() else {}
+        claude_settings = raw if isinstance(raw, dict) else {}
+    except (OSError, ValueError):
+        claude_settings = {}
+
     problems, bad_entries = [], set()
     entries = parse_manifest(manifest)
 
     for e in entries:
-        locked_from_source = [n for n, v in lock.items() if v.get("source") == e["source"]]
+        locked_from_source = [n for n, v in lock.items() if v.get("source", "").lower() == e["source"].lower()]
         if not locked_from_source:
             problems.append(f"{e['source']}: nothing installed from this source")
             bad_entries.add(e["line"])
@@ -108,12 +123,13 @@ def main():
 
     known_sources = {e["source"] for e in entries}
     for name, v in sorted(lock.items()):
-        if v.get("source") not in known_sources:
+        src = v.get("source", "").lower()
+        if src not in {s.lower() for s in known_sources} and src not in INSTALLER_SOURCES:
             problems.append(f"drift: {name} installed from {v.get('source')} but not in the manifest")
 
     for name, installer in INSTALLER_OWNED.items():
         for t in [x for x in tools if x == "claude"]:
-            if not present(TOOL_DIRS[t], name):
+            if not plugin_enabled(claude_settings, installer) and not present(TOOL_DIRS[t], name):
                 problems.append(f"{installer}: {name} missing in {t} (rerun the {installer} installer)")
 
     for name, src in OWNED.items():

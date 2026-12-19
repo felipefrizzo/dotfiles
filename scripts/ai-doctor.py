@@ -131,12 +131,19 @@ def check_harnesses():
 
 def check_ai_memory_wiring():
     home = HOME
+    _opencode_configs = [
+        home / ".config/opencode/opencode.jsonc",
+        home / ".config/opencode/opencode.json",
+    ]
+    opencode_ok = any(
+        p.exists() and "ai-memory" in p.read_text(errors="ignore")
+        for p in _opencode_configs
+    )
     spots = {
         "claude": (home / ".claude/settings.json", "ai-memory"),
         "codex": (home / ".codex/hooks.json", "ai-memory"),
         "cursor mcp": (home / ".cursor/mcp.json", "ai-memory"),
         "cursor hooks": (home / ".cursor/hooks.json", "ai-memory"),
-        "opencode": (home / ".config/opencode/opencode.jsonc", "ai-memory"),
         "grok hooks": (home / ".grok/hooks/ai-memory.json", ""),
     }
     missing = []
@@ -144,6 +151,8 @@ def check_ai_memory_wiring():
         ok = path.exists() and (not needle or needle in path.read_text(errors="ignore"))
         if not ok:
             missing.append(name)
+    if not opencode_ok:
+        missing.append("opencode")
     report("warn" if missing else "ok", f"ai-memory not wired for {missing} (run install-ai-memory.sh with Docker up)" if missing else "ai-memory wired for claude, codex, cursor, opencode and grok")
 
 
