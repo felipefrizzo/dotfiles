@@ -112,12 +112,16 @@ wait_for_server() {
 
 install_wrapper
 if [ -d /usr/local/bin ]; then
-  ln -sfn "$WRAPPER_DST" /usr/local/bin/ai-memory 2>/dev/null || \
-    sudo ln -sfn "$WRAPPER_DST" /usr/local/bin/ai-memory
+  if [ "$(readlink /usr/local/bin/ai-memory 2>/dev/null)" != "$WRAPPER_DST" ]; then
+    if ! ln -sfn "$WRAPPER_DST" /usr/local/bin/ai-memory 2>/dev/null && \
+       ! sudo -n ln -sfn "$WRAPPER_DST" /usr/local/bin/ai-memory; then
+      echo "warning: could not link /usr/local/bin/ai-memory -> $WRAPPER_DST; continuing" >&2
+    fi
+  fi
 fi
 
 install_native_binary
-cp "$REPO_DIR/ai-memory/docker-compose.yml" "$AI_MEMORY_HOME/docker-compose.yml"
+/bin/cp -f "$REPO_DIR/ai-memory/docker-compose.yml" "$AI_MEMORY_HOME/docker-compose.yml"
 enable_docker_autostart
 wait_for_docker
 
@@ -134,15 +138,16 @@ if [ ! -x "$HOOK_BIN" ]; then
 fi
 
 # Native posix-native hooks when the extracted binary is present; wrapper fallback otherwise.
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client claude-code --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent claude-code --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client codex --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent codex --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client cursor --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent cursor --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client opencode2 --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent opencode2 --apply
-"$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent grok --apply
+# Unset AI_MEMORY_HOME so client configs land under $HOME, not the data dir.
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client claude-code --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent claude-code --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client codex --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent codex --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client cursor --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent cursor --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-mcp --client opencode2 --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent opencode2 --apply
+env -u AI_MEMORY_HOME "$HOOK_BIN" --data-dir "$AI_MEMORY_DATA_DIR" install-hooks --agent grok --apply
 
 printf "ai-memory ready at http://127.0.0.1:49374\n"
 printf "First Codex session: trust the new hooks in the TUI.\n"
