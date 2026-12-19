@@ -1,8 +1,4 @@
-tap "golangci/tap"
-tap "goreleaser/tap"
-
 # tap "warrensbox/tap"
-tap "romkatv/powerlevel10k"
 tap "anomalyco/tap"
 
 # Install homebrew formulas
@@ -69,7 +65,6 @@ brew 'hugo'
 brew 'jj'
 brew 'krew'
 brew 'mole'
-brew 'nomad'
 brew 'postgresql@17'
 brew 'protobuf'
 brew 'ripgrep'
@@ -91,7 +86,7 @@ cask 'soundsource'
 cask 'discord'
 cask 'slack'
 cask 'zoom'
-cask 'grammarly'
+cask 'grammarly-desktop'
 
 cask 'spotify'
 cask 'vlc'
@@ -117,18 +112,18 @@ cask 'pgadmin4'
 cask 'microsoft-auto-update'
 cask 'microsoft-office'
 cask 'microsoft-teams'
-cask 'microsoft-remote-desktop'
+cask 'windows-app'
 
 cask 'sourcetree'
-cask 'diffmerge'
 cask 'the-unarchiver'
 
 cask 'openlogi'
-cask 'beardedspice'
+cask 'beardie'
 
 cask 'claude'
 cask 'claude-code'
 cask 'codex'
+# deprecated upstream; disable 2027-07-12
 cask 'codex-app'
 cask 'copilot-cli'
 
@@ -138,7 +133,7 @@ brew "goreleaser"
 
 # Install Mac AppStore applications
 
-mas "Numbers", id: 409203825
+mas "Numbers", id: 361304891
 mas "Grammarly for Safari", id: 1462114288
 mas "WhatsApp", id: 310633997
 mas "1Password for Safari", id: 1569813296
@@ -152,8 +147,6 @@ vscode "DavidAnson.vscode-markdownlint"
 vscode "dbaeumer.vscode-eslint"
 vscode "donjayamanne.githistory"
 vscode "eamodio.gitlens"
-vscode "GitHub.copilot"
-vscode "GitHub.copilot-chat"
 vscode "github.vscode-github-actions"
 vscode "GitLab.gitlab-workflow"
 vscode "golang.go"
