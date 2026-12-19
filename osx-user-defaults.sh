@@ -1,3 +1,5 @@
+set -e
+
 echo ""
 echo "Set OsX user defaults"
 
@@ -5,7 +7,7 @@ echo "Set OsX user defaults"
 # Trackpad
 # ==============================================
 # Tap to click
-IS_LAPTOP=`/usr/sbin/system_profiler SPHardwareDataType | grep "Model Identifier" | grep "Book"`
+IS_LAPTOP=`/usr/sbin/system_profiler SPHardwareDataType | grep "Model Identifier" | grep "Book" || true`
 if [[ "$IS_LAPTOP" != "" ]]; then
   defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
   defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
@@ -17,10 +19,18 @@ if [[ "$IS_LAPTOP" != "" ]]; then
   defaults -currentHost write -g com.apple.trackpad.enableSecondaryClick -bool false
 fi
 
+# ==============================================
+# Keyboard
+# ==============================================
+defaults write -g ApplePressAndHoldEnabled -bool false
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
+# Disable auto-correct
+defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
+
 defaults write com.apple.dock showMissionControlGestureEnabled -bool true
 defaults write com.apple.dock showAppExposeGestureEnabled -bool true
 defaults write com.apple.dock showDesktopGestureEnabled -bool true
-defaults write com.apple.dock showLaunchpadGestureEnabled -bool true
 
 # ==============================================
 # Archive Utility
@@ -109,8 +119,8 @@ defaults write com.apple.Terminal "Default Window Settings" -string "Pro"
 defaults write com.apple.Terminal "Startup Window Settings" -string "Pro"
 
 pathToTerminalPrefs="${HOME}/Library/Preferences/com.apple.Terminal.plist"
-/usr/libexec/PlistBuddy -c "Add :Window\ Settings:Pro:columnCount integer 200" ${pathToTerminalPrefs}
-/usr/libexec/PlistBuddy -c "Add :Window\ Settings:Pro:rowCount integer 79" ${pathToTerminalPrefs}
+/usr/libexec/PlistBuddy -c "Add :Window\ Settings:Pro:columnCount integer 200" ${pathToTerminalPrefs} || true
+/usr/libexec/PlistBuddy -c "Add :Window\ Settings:Pro:rowCount integer 79" ${pathToTerminalPrefs} || true
 
 # ==============================================
 # Sound

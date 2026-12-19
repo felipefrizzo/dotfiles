@@ -9,8 +9,14 @@ fi
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+brew tap anomalyco/tap
+brew trust anomalyco/tap
+
 printf "\nInstalling applications from homebrew\n"
 brew bundle --file "$PWD/Brewfile"
+bundle_exit=$?
 
-printf "\n Cleanup brew formulas\n"
+printf "\nCleanup brew formulas\n"
 brew cleanup --prune=all
+
+exit $bundle_exit
